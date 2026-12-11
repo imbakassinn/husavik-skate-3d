@@ -726,3 +726,20 @@ html, body {
   border: 1px solid rgba(255, 255, 255, 0.12);
   cursor: pointer;
 }
+
+.fix-error {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.65);
+  color: #fecaca;
+  font-size: 12px;
+  line-height: 1.4;
+  word-break: break-word;
+  user-select: text;
+}
+
+.fix-error.hidden {
+  display: none;
+}

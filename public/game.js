@@ -1749,6 +1749,7 @@ const fixAddressEl = document.getElementById('fix-address');
 const fixBuildingIdEl = document.getElementById('fix-building-id');
 const fixShotPreviewEl = document.getElementById('fix-shot-preview');
 const fixNoteEl = document.getElementById('fix-note');
+const fixErrorEl = document.getElementById('fix-error-msg');
 const fixSaveBtn = document.getElementById('fix-save-btn');
 const fixCancelBtn = document.getElementById('fix-cancel-btn');
 const fixCloseX = document.getElementById('fix-close-x');
@@ -2032,6 +2033,10 @@ function openFixModal(buildingMeta) {
   fixAddressEl.textContent = formatBuildingAddress(buildingMeta.name);
   fixBuildingIdEl.textContent = buildingMeta.name;
   fixNoteEl.value = '';
+  if (fixErrorEl) {
+    fixErrorEl.textContent = '';
+    fixErrorEl.classList.add('hidden');
+  }
   fixTagsWrap.querySelectorAll('.tag-chip').forEach((c) => c.classList.remove('active'));
   renderExistingForSelected();
 
@@ -2098,6 +2103,12 @@ if (fixSaveBtn) {
     };
 
     try {
+      if (fixErrorEl) {
+        fixErrorEl.textContent = '';
+        fixErrorEl.classList.add('hidden');
+      }
+      fixSaveBtn.disabled = true;
+      fixSaveBtn.textContent = 'Vista...';
       const res = await fetch('/api/fixes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -2114,7 +2125,14 @@ if (fixSaveBtn) {
       closeFixModal();
     } catch (err) {
       console.error(err);
-      showToast(`Villa við vistun: ${err.message}`, true);
+      if (fixErrorEl) {
+        fixErrorEl.textContent = `Villa við vistun: ${err.message}`;
+        fixErrorEl.classList.remove('hidden');
+      }
+      showToast(`Villa: ${err.message}`, true);
+    } finally {
+      fixSaveBtn.disabled = false;
+      fixSaveBtn.textContent = 'Vista tillögu';
     }
   });
 }

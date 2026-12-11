@@ -8,7 +8,7 @@ export default function GameShell() {
     window.__HUSAVIK_GAME_BOOTED = true;
     const s = document.createElement('script');
     s.type = 'module';
-    s.src = '/game.js?v=10';
+    s.src = '/game.js?v=11';
     document.body.appendChild(s);
   }, []);
 
@@ -146,6 +146,8 @@ export default function GameShell() {
             rows={3}
             placeholder="Lýstu því sem þarf að laga (t.d. „Rautt þak, hvítir veggir, 2 hæðir“)..."
           />
+
+          <div id="fix-error-msg" className="fix-error hidden" />
 
           <div className="fix-actions">
             <button id="fix-cancel-btn" type="button" className="btn-secondary">Hætta við (Esc)</button>
