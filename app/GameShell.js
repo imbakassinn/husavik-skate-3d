@@ -8,7 +8,7 @@ export default function GameShell() {
     window.__HUSAVIK_GAME_BOOTED = true;
     const s = document.createElement('script');
     s.type = 'module';
-    s.src = '/game.js?v=9';
+    s.src = '/game.js?v=10';
     document.body.appendChild(s);
   }, []);
 

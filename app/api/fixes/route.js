@@ -1,10 +1,17 @@
 import { NextResponse } from 'next/server';
-import { createFix, listFixes } from '@/lib/fixesStore';
+import { createFix, getStoreDebugInfo, listFixes } from '@/lib/fixesStore';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request) {
   try {
+    const url = new URL(request.url);
+    if (url.searchParams.get('debug') === '1') {
+      return NextResponse.json(getStoreDebugInfo(), {
+        status: 200,
+        headers: { 'Cache-Control': 'no-store' },
+      });
+    }
     const items = await listFixes();
     return NextResponse.json(items, {
       status: 200,

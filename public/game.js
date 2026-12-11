@@ -2103,7 +2103,10 @@ if (fixSaveBtn) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.error || `HTTP ${res.status}`);
+      }
       const created = await res.json();
       savedFixes.push(created);
       renderFixesUI();
@@ -2111,7 +2114,7 @@ if (fixSaveBtn) {
       closeFixModal();
     } catch (err) {
       console.error(err);
-      showToast('Villa við vistun (athugaðu server.py)', true);
+      showToast(`Villa við vistun: ${err.message}`, true);
     }
   });
 }
