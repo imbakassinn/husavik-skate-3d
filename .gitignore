@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+.env*.local
+.vercel/
+.DS_Store
+building_fixes.json
+building_fixes_shots/
